@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World Called Sheenam ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(145deg, #fff9fc, #f8e4ef, #eee5fa);
+  color: #76546c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  overflow-x: hidden;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  background: rgba(255,255,255,0.8);
+  border: 1px solid white;
+  border-radius: 28px;
+  padding: 38px 24px;
+  box-shadow: 0 15px 50px #b98cae30;
+  animation: appear 1.2s ease;
+}
+
+.bow {
+  font-size: 65px;
+  margin-bottom: 15px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.small {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 10px;
+  color: #b17e9c;
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: normal;
+  margin: 17px 0;
+  color: #a66f91;
+}
+
+.message {
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 15px 0 25px;
+  color: #896d82;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e7c6d9;
+  border-radius: 14px;
+  background: #fffafd;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  outline: none;
+  color: #805c76;
+}
+
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: #dcaec9;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 20px;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  margin-top: 28px;
+  font-size: 12px;
+  color: #b18da6;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: rise 7s linear forwards;
+  opacity: 0.65;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+  <div class="bow">🎀</div>
+
+  <p class="small">A little surprise awaits</p>
+
+  <h1>Hey, Sheenam! ♡</h1>
+
+  <p class="message">
+    Someone has created a tiny little universe
+    just for you.<br>
+    A place filled with wishes, memories
+    and a little bit of magic.
+  </p>
+
+  <p class="small">But first, a little secret...</p>
+
+  <div style="margin-top:22px">
+    <input
+      type="password"
+      id="secretCode"
+      placeholder="Enter your secret code"
+      autocomplete="off"
+    >
+
+    <button onclick="unlock()">Open my surprise ♡</button>
+  </div>
+
+  <div id="result"></div>
+
+  <div id="welcome" class="hidden">
+    <h1>You're finally here! ♡</h1>
+    <p class="message">
+      Welcome to your little world, Spidey Broskie.
+      <br>
+      This was made especially for you.
+      <br>
+      Happy Birthday, Sheenam! 💗
+    </p>
+  </div>
+
+  <div class="footer">
+    Made with love, just for you ♡
+  </div>
+</main>
+
+<script>
+function unlock() {
+  const entered = document
+    .getElementById("secretCode")
+    .value.trim().toUpperCase();
+
+  const result = document.getElementById("result");
+  const welcome = document.getElementById("welcome");
+
+  if (entered === "SPIDEY") {
+    result.textContent = "You found your little secret! ♡";
+    welcome.classList.remove("hidden");
+  } else {
+    result.textContent = "Oops! That's not the secret code. Try again ♡";
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = Math.random() > 0.5 ? "♡" : "✧";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 18) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 1300);
+</script>
+
+</body>
+</html>
