@@ -5,211 +5,169 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Little World Called Sheenam ♡</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  min-height: 100vh;
-  font-family: Georgia, serif;
-  background: linear-gradient(145deg, #fff9fc, #f8e4ef, #eee5fa);
-  color: #76546c;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
-  overflow-x: hidden;
-}
-
-.card {
-  width: 100%;
-  max-width: 420px;
-  text-align: center;
-  background: rgba(255,255,255,0.8);
-  border: 1px solid white;
-  border-radius: 28px;
-  padding: 38px 24px;
-  box-shadow: 0 15px 50px #b98cae30;
-  animation: appear 1.2s ease;
-}
-
-.bow {
-  font-size: 65px;
-  margin-bottom: 15px;
-  animation: float 3s ease-in-out infinite;
-}
-
-.small {
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  font-size: 10px;
-  color: #b17e9c;
-}
-
-h1 {
-  font-size: 34px;
-  font-weight: normal;
-  margin: 17px 0;
-  color: #a66f91;
-}
-
-.message {
-  font-size: 15px;
-  line-height: 1.9;
-  margin: 15px 0 25px;
-  color: #896d82;
-}
-
-input {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #e7c6d9;
-  border-radius: 14px;
-  background: #fffafd;
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  outline: none;
-  color: #805c76;
-}
-
-button {
-  width: 100%;
-  margin-top: 15px;
-  padding: 15px;
-  border: none;
-  border-radius: 14px;
-  background: #dcaec9;
-  color: white;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-#result {
-  margin-top: 20px;
-  line-height: 1.8;
-  font-size: 15px;
-}
-
-.hidden {
-  display: none;
-}
-
-.footer {
-  margin-top: 28px;
-  font-size: 12px;
-  color: #b18da6;
-}
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  pointer-events: none;
-  animation: rise 7s linear forwards;
-  opacity: 0.65;
-}
-
-@keyframes float {
-  50% { transform: translateY(-10px) rotate(5deg); }
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes rise {
-  to {
-    transform: translateY(-110vh) rotate(30deg);
-    opacity: 0;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;color:#704d69;background:linear-gradient(135deg,#fff8fb,#f5e8ff,#ffeaf1);text-align:center}
+section{padding:55px 18px;max-width:760px;margin:auto}
+h1{font-size:2.5rem;color:#b56d96}
+h2{color:#a66b9d}
+p{line-height:1.8}
+.card{background:#ffffffbd;border:1px solid #f3d4e7;border-radius:22px;padding:25px;margin:18px auto;box-shadow:0 8px 25px #d6a8c333}
+button{background:#d99cbe;color:white;border:0;border-radius:25px;padding:12px 22px;margin:8px;font-size:15px;cursor:pointer}
+button:hover{background:#b77ca9}
+input{padding:12px;border:1px solid #dbaacb;border-radius:20px;text-align:center;max-width:90%}
+.hidden{display:none}
+.heart{font-size:25px;color:#d88db5}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.memory{background:#fff0f7;border-radius:18px;padding:25px;font-size:17px;min-height:100px;display:grid;place-items:center}
+.bow{font-size:42px}
+footer{padding:30px;color:#a77b9d}
 </style>
 </head>
-
 <body>
 
-<main class="card">
-  <div class="bow">🎀</div>
+<section id="welcome">
+<div class="bow">🎀</div>
+<p> A tiny universe made with love </p>
+<h1>A Little World Called Sheenam</h1>
+<p>Different screens, same little universe.</p>
+<div class="card">
+<h2>Hey, Sheenam! ♡</h2>
+<p>Someone has made a little surprise just for you.</p>
+<p>Enter your secret code to enter ✨</p>
+<input id="code" placeholder="Your secret code">
+<br>
+<button onclick="unlock()">Open my little world ♡</button>
+<p id="error"></p>
+</div>
+</section>
 
-  <p class="small">A little surprise awaits</p>
+<main id="world" class="hidden">
 
-  <h1>Hey, Sheenam! ♡</h1>
+<section>
+<div class="bow">💗</div>
+<h1>Happy Birthday, Sheenam!</h1>
+<p>17 December ♡</p>
+<p>Welcome to your own little magical world, Spidey broskie!</p>
+<div class="heart">♡ ♡ ♡</div>
+</section>
 
-  <p class="message">
-    Someone has created a tiny little universe
-    just for you.<br>
-    A place filled with wishes, memories
-    and a little bit of magic.
-  </p>
+<section>
+<h2>💌 A little letter for you</h2>
+<div class="card">
+<p>Dear Sheenam,</p>
+<p>Almost three years, countless little moments, and a friendship that exists across screens.</p>
+<p>We may not talk every single day, but that doesn't make our friendship any less special.</p>
+<p>Some people become important without even being physically around. And you are one of those people.</p>
+<p>I hope this new chapter brings you happiness, beautiful memories, and all the little things you wish for.</p>
+<p>Thank you for being my Spidey broskie.</p>
+<p>With lots of love,</p>
+<p><b>Your online bestie ♡</b></p>
+</div>
+</section>
 
-  <p class="small">But first, a little secret...</p>
+<section>
+<h2>📸 Our little scrapbook</h2>
+<p>No pictures needed. These moments belong to our little universe.</p>
+<div class="gallery">
+<div class="memory">🌷<br>Three years of friendship</div>
+<div class="memory">🦋<br>Different screens</div>
+<div class="memory">🌙<br>Little conversations</div>
+<div class="memory">💌<br>Unforgettable memories</div>
+</div>
+</section>
 
-  <div style="margin-top:22px">
-    <input
-      type="password"
-      id="secretCode"
-      placeholder="Enter your secret code"
-      autocomplete="off"
-    >
+<section>
+<h2>🎁 Open your surprises</h2>
+<p>Choose a little box...</p>
+<div class="card">
+<button onclick="surprise(1)">🎀 Box 1</button>
+<button onclick="surprise(2)">💜 Box 2</button>
+<button onclick="surprise(3)">🌷 Box 3</button>
+<p id="surpriseText">Your surprises are waiting!</p>
+</div>
+</section>
 
-    <button onclick="unlock()">Open my surprise ♡</button>
-  </div>
+<section>
+<h2>📝 Friendship quiz</h2>
+<div class="card">
+<p>What is your special nickname?</p>
+<button onclick="quiz(true)">Spidey broskie</button>
+<button onclick="quiz(false)">Miss Universe</button>
+<p id="quizResult"></p>
+</div>
+</section>
 
-  <div id="result"></div>
+<section>
+<h2>🎂 A birthday cake for you</h2>
+<div class="card">
+<div style="font-size:85px" id="cake">🎂</div>
+<p>Make a wish and blow out your virtual candles!</p>
+<button onclick="candles()">Blow the candles ✨</button>
+<p id="wish"></p>
+</div>
+</section>
 
-  <div id="welcome" class="hidden">
-    <h1>You're finally here! ♡</h1>
-    <p class="message">
-      Welcome to your little world, Spidey Broskie.
-      <br>
-      This was made especially for you.
-      <br>
-      Happy Birthday, Sheenam! 💗
-    </p>
-  </div>
+<section>
+<h2>💗 A tiny final surprise</h2>
+<div class="card">
+<p>There is one thing I hope you always remember...</p>
+<button onclick="finalLetter()">Tap to reveal ♡</button>
+<p id="finalText"></p>
+</div>
+</section>
 
-  <div class="footer">
-    Made with love, just for you ♡
-  </div>
+<section>
+<h2>🌸 Hidden messages</h2>
+<div class="card">
+<button onclick="hiddenMessage()">Find a secret message</button>
+<p id="hiddenText"></p>
+</div>
+</section>
+
+<section>
+<div class="bow">🦢</div>
+<h1>That's our little universe.</h1>
+<p>Different screens, same little universe.</p>
+<p>Happy Birthday once again, Sheenam! ♡</p>
+<div class="heart">♡ ♡ ♡</div>
+</section>
 </main>
 
+<footer>Made with love, for Spidey broskie 🎀</footer>
+
 <script>
-function unlock() {
-  const entered = document
-    .getElementById("secretCode")
-    .value.trim().toUpperCase();
-
-  const result = document.getElementById("result");
-  const welcome = document.getElementById("welcome");
-
-  if (entered === "SPIDEY") {
-    result.textContent = "You found your little secret! ♡";
-    welcome.classList.remove("hidden");
-  } else {
-    result.textContent = "Oops! That's not the secret code. Try again ♡";
-  }
+function unlock(){
+let c=document.getElementById("code").value.trim().toUpperCase();
+if(c==="SPIDEY"){
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("world").classList.remove("hidden");
+}else{
+document.getElementById("error").innerText="Oops! Try again, birthday girl ♡";
 }
-
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.textContent = Math.random() > 0.5 ? "♡" : "✧";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (15 + Math.random() * 18) + "px";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 7000);
 }
-
-setInterval(createHeart, 1300);
+function surprise(n){
+let messages=[
+"🎀 You deserve all the beautiful things in this world!",
+"💜 No distance can make a genuine friendship less special.",
+"🌷 Here's a reminder that someone is cheering for you!"
+];
+document.getElementById("surpriseText").innerText=messages[n-1];
+}
+function quiz(correct){
+document.getElementById("quizResult").innerText=correct?"Correct! That's our iconic nickname! 💗":"Hehe, try again!";
+}
+function candles(){
+document.getElementById("cake").innerText="🍰";
+document.getElementById("wish").innerText="May all your little wishes find their way to you! ✨";
+}
+function finalLetter(){
+document.getElementById("finalText").innerText="Thank you for being a part of my little universe. Three years down, and so many memories still waiting to be made. Always stay the wonderful person you are. 💗";
+}
+function hiddenMessage(){
+let m=["You are appreciated more than you know. ♡","Distance is just a number. 🌙","Never forget how special your existence is. 🎀"];
+document.getElementById("hiddenText").innerText=m[Math.floor(Math.random()*m.length)];
+}
 </script>
-
 </body>
 </html>
